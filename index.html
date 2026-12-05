@@ -22,7 +22,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;paddin
 <body>
 <header><div class="wrap"><nav><div class="brand"><span class="logo">⚽</span> بِت</div><div class="row"><span id="sessionLabel" class="muted">مهمان</span><button id="logoutBtn" class="btn secondary hidden" onclick="logout()">خروج</button></div></nav></div></header>
 <main class="wrap">
-<section class="hero"><div style="color:var(--green);font-size:13px;font-weight:bold">پیش‌بینی رایگان فوتبال</div><h1>حدس بزن، امتیاز بگیر، در جدول بالا برو!</h1><div class="muted">مسابقات از سرویس فوتبال دریافت می‌شوند؛ پیش‌بینی‌ها و امتیازها در پایگاه داده ذخیره می‌شوند.</div></section>
+<section class="hero"><div style="color:var(--green);font-size:13px;font-weight:bold">پیش‌بینی رایگان فوتبال</div><h1>حدس بزن، امتیاز بگیر، در جدول بالا برو!</h1><div class="muted">مسابقات از تابع امن Supabase دریافت می‌شوند؛ پیش‌بینی‌ها و امتیازها در پایگاه داده ذخیره می‌شوند.</div></section>
 <div class="layout">
 <section>
  <div class="panel"><div class="row between"><h2>مسابقات</h2><button class="btn secondary" onclick="loadMatches()">به‌روزرسانی</button></div>
@@ -36,7 +36,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;paddin
  <div id="loginFields"><div class="field"><label>ایمیل</label><input id="email" type="email" placeholder="you@example.com"></div><div class="field"><label>رمز عبور</label><input id="password" type="password"></div><button class="btn" onclick="login()">ورود</button></div>
  <div id="registerFields" class="hidden"><div class="field"><label>نام نمایشی</label><input id="displayName" placeholder="نام شما"></div><div class="field"><label>ایمیل</label><input id="newEmail" type="email"></div><div class="field"><label>رمز عبور (حداقل ۸ نویسه)</label><input id="newPassword" type="password"></div><button class="btn" onclick="register()">ساخت حساب</button></div>
  <div id="authMessage"></div></div>
- <div class="panel"><h3>اتصال سرویس‌ها</h3><div class="small">این مقادیر را از پروژه Supabase و سرویس Football-Data دریافت کن. مقادیر محرمانه سرور در فایل تنظیمات مرورگر قرار نمی‌گیرند.</div>
+ <div class="panel"><h3>اتصال سرویس‌ها</h3><div class="small">فقط آدرس و کلید عمومی پروژه Supabase را وارد کن. توکن سرویس فوتبال در Secrets تابع سرور نگهداری می‌شود و نباید در این صفحه وارد شود.</div>
  <div class="field"><label>Supabase Project URL</label><input id="sbUrl" placeholder="https://xxxx.supabase.co"></div>
  <div class="field"><label>Supabase anon/public key</label><input id="sbKey" placeholder="eyJ..."></div>
  <button class="btn" onclick="saveSupabase()">ذخیره تنظیمات اتصال</button><div id="connectionStatus" class="small" style="margin-top:8px">اتصال تنظیم نشده</div>
@@ -55,14 +55,59 @@ const $=id=>document.getElementById(id);
 function authTab(t){$('loginFields').classList.toggle('hidden',t!=='login');$('registerFields').classList.toggle('hidden',t!=='register');$('loginTab').classList.toggle('active',t==='login');$('registerTab').classList.toggle('active',t==='register');$('authMessage').textContent='';}
 function msg(s,kind='error'){const el=$('authMessage');el.className=kind;el.textContent=s;}
 function saveSupabase(){const url=$('sbUrl').value.trim(),key=$('sbKey').value.trim();if(!url.startsWith('https://')||!key){$('connectionStatus').textContent='آدرس و کلید عمومی معتبر وارد کن.';return}localStorage.setItem('bet_sb_url',url);localStorage.setItem('bet_sb_key',key);initSupabase();}
-function initSupabase(){const url=localStorage.getItem('bet_sb_url'),key=localStorage.getItem('bet_sb_key');if(!url||!key||!window.supabase)return;sb=window.supabase.createClient(url,key);$('sbUrl').value=url;$('sbKey').value=key;$('connectionStatus').textContent='تنظیمات ذخیره شد؛ در حال بررسی نشست...';sb.auth.getSession().then(({data})=>{currentUser=data.session?.user||null;refreshSessionUI();$('connectionStatus').textContent='کلاینت Supabase آماده است.';loadLeaderboard();});}
+function initSupabase(){const url=localStorage.getItem('bet_sb_url'),key=localStorage.getItem('bet_sb_key');if(!url||!key||!window.supabase)return;sb=window.supabase.createClient(url,key);$('sbUrl').value=url;$('sbKey').value=key;$('connectionStatus').textContent='تنظیمات ذخیره شد؛ در حال بررسی نشست...';sb.auth.getSession().then(({data})=>{currentUser=data.session?.user||null;refreshSessionUI();$('connectionStatus').textContent='کلاینت Supabase آماده است.';loadLeaderboard();loadMatches();if(currentUser)loadMyPoints();}).catch(e=>{$('connectionStatus').textContent='خطا در اتصال: '+e.message;});}
 async function register(){if(!sb){msg('ابتدا اتصال Supabase را تنظیم کن.');return}const name=$('displayName').value.trim(),email=$('newEmail').value.trim(),password=$('newPassword').value;if(!name||!email||password.length<8){msg('نام، ایمیل معتبر و رمز حداقل ۸ نویسه لازم است.');return}const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:name}}});if(error){msg(error.message);return}msg('درخواست ثبت‌نام ارسال شد. اگر تأیید ایمیل فعال باشد، ایمیل خود را بررسی کن.','success');}
 async function login(){if(!sb){msg('ابتدا اتصال Supabase را تنظیم کن.');return}const {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){msg(error.message);return}currentUser=data.user;refreshSessionUI();msg('با موفقیت وارد شدی.','success');loadLeaderboard();loadMyPoints();}
 async function logout(){if(sb)await sb.auth.signOut();currentUser=null;refreshSessionUI();}
 function refreshSessionUI(){$('sessionLabel').textContent=currentUser?(currentUser.user_metadata?.display_name||currentUser.email):'مهمان';$('logoutBtn').classList.toggle('hidden',!currentUser);$('authPanel').classList.toggle('hidden',!!currentUser);if(!currentUser)$('myPoints').textContent='—';}
-async function api(path,opts={}){if(!sb)throw Error('Supabase not configured');const {data:{session}}=await sb.auth.getSession();const token=session?.access_token;if(!token)throw Error('برای این کار ابتدا وارد حساب شو.');const {data,error}=await sb.functions.invoke('football-api',{body:{action:path,...(opts.body||{})}});if(error)throw error;return data;}
-async function loadMatches(){if(!sb){$('matchStatus').textContent='ابتدا Supabase را متصل کن.';return}$('matchStatus').textContent='در حال دریافت مسابقات...';$('matches').innerHTML='';try{const data=await api('matches',{body:{competition:$('competition').value}});const games=data.matches||[];if(!games.length){$('matchStatus').textContent='در بازه فعلی مسابقه‌ای از این لیگ برنگشت.';return}$('matchStatus').textContent='مسابقات دریافت‌شده از سرویس داده؛ زمان‌ها به وقت UTC هستند.';games.forEach(g=>renderMatch(g));}catch(e){$('matchStatus').textContent='خطا در دریافت مسابقات: '+e.message;}}
-function renderMatch(g){const el=document.createElement('div');el.className='match';const date=g.utcDate?new Date(g.utcDate).toLocaleString('fa-IR',{dateStyle:'medium',timeStyle:'short'}):'زمان نامشخص';el.innerHTML=`<div class="matchtop"><span>${safe(g.competition?.name||'مسابقه')}</span><span>${safe(date)}</span></div><div class="teams"><div class="team">${safe(g.homeTeam?.name||'میزبان')}</div><div class="vs">VS</div><div class="team">${safe(g.awayTeam?.name||'میهمان')}</div></div><div class="small">وضعیت: ${safe(g.status||'نامشخص')}</div><div class="choices"><button class="choice" data-v="HOME">۱ · میزبان</button><button class="choice" data-v="DRAW">X · مساوی</button><button class="choice" data-v="AWAY">۲ · میهمان</button></div><button class="btn secondary" style="margin-top:9px;width:100%" ${g.status!=='SCHEDULED'?'disabled':''}>ثبت پیش‌بینی رایگان</button>`;let pick=null;el.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{pick=b.dataset.v;el.querySelectorAll('.choice').forEach(x=>x.classList.toggle('active',x===b));});el.querySelector('.btn').onclick=async()=>{if(!pick)return alert('اول نتیجه را انتخاب کن.');try{await api('predict',{body:{match_id:g.id,competition_code:g.competition?.code,home_team:g.homeTeam?.name,away_team:g.awayTeam?.name,kickoff:g.utcDate,prediction:pick}});alert('پیش‌بینی ذخیره شد.');}catch(e){alert('ذخیره انجام نشد: '+e.message)}};$('matches').appendChild(el);}
+// مسابقات فقط از Edge Function امن swift-function دریافت می‌شوند.
+// دریافت مسابقات برای مهمان آزاد است؛ ثبت پیش‌بینی به ورود کاربر نیاز دارد.
+async function api(path,opts={}){
+ if(!sb)throw Error('ابتدا اتصال Supabase را تنظیم کن.');
+ if(path==='predict'){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session?.access_token)throw Error('برای ثبت پیش‌بینی ابتدا وارد حساب کاربری شو.');
+ }
+ const {data,error}=await sb.functions.invoke('swift-function',{body:{action:path,...(opts.body||{})}});
+ if(error){
+  let detail=error.message||'خطای ارتباط با تابع';
+  try{const ctx=error.context;if(ctx&&typeof ctx.clone==='function'){const body=await ctx.clone().json();detail=body.error||body.message||detail;}}
+  catch(_){}
+  throw Error(detail);
+ }
+ if(data?.success===false)throw Error(data.error||data.message||'تابع درخواست را نپذیرفت.');
+ return data;
+}
+async function loadMatches(){
+ if(!sb){$('matchStatus').textContent='ابتدا Supabase را متصل کن.';return;}
+ $('matchStatus').textContent='در حال دریافت مسابقات از swift-function...';
+ $('matches').innerHTML='';
+ try{
+  const data=await api('matches');
+  let games=Array.isArray(data.matches)?data.matches:[];
+  const chosen=$('competition').value;
+  games=games.filter(g=>!g.competition_code||g.competition_code===chosen);
+  if(!games.length){$('matchStatus').textContent='برای این لیگ در بازه فعلی مسابقه‌ای پیدا نشد.';return;}
+  $('matchStatus').textContent=`${data.count??games.length} مسابقه از تابع دریافت شد؛ ${games.length} مسابقه مربوط به لیگ انتخاب‌شده است.`;
+  games.forEach(g=>renderMatch(g));
+ }catch(e){$('matchStatus').textContent='خطا در دریافت مسابقات: '+e.message;}
+}
+function renderMatch(g){
+ const el=document.createElement('div');el.className='match';
+ const date=g.kickoff?new Date(g.kickoff).toLocaleString('fa-IR',{dateStyle:'medium',timeStyle:'short'}):'زمان نامشخص';
+ const code=g.competition_code||'';
+ const hasScore=g.home_score!==null&&g.home_score!==undefined&&g.away_score!==null&&g.away_score!==undefined;
+ const score=hasScore?`<div class="small" style="text-align:center">نتیجه: ${safe(g.home_score)} - ${safe(g.away_score)}</div>`:'';
+ el.innerHTML=`<div class="matchtop"><span>${safe(code||'مسابقه')}</span><span>${safe(date)}</span></div><div class="teams"><div class="team">${safe(g.home_team||'میزبان')}</div><div class="vs">VS</div><div class="team">${safe(g.away_team||'میهمان')}</div></div>${score}<div class="small">وضعیت: ${safe(g.status||'نامشخص')}</div><div class="choices"><button class="choice" data-v="HOME">۱ · میزبان</button><button class="choice" data-v="DRAW">X · مساوی</button><button class="choice" data-v="AWAY">۲ · میهمان</button></div><button class="btn secondary" style="margin-top:9px;width:100%" ${g.status!=='SCHEDULED'?'disabled':''}>ثبت پیش‌بینی رایگان</button>`;
+ let pick=null;
+ el.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{pick=b.dataset.v;el.querySelectorAll('.choice').forEach(x=>x.classList.toggle('active',x===b));});
+ el.querySelector('.btn').onclick=async()=>{
+  if(!pick)return alert('اول نتیجه را انتخاب کن.');
+  try{await api('predict',{body:{match_id:String(g.id),prediction:pick}});alert('پیش‌بینی ذخیره شد.');loadMyPoints();}
+  catch(e){alert('ذخیره انجام نشد: '+e.message);}
+ };
+ $('matches').appendChild(el);
+}
 async function loadLeaderboard(){if(!sb)return;try{const {data,error}=await sb.from('profiles').select('display_name,points').order('points',{ascending:false}).limit(10);if(error)throw error;$('leaderboard').innerHTML=data.length?'<table><thead><tr><th>رتبه</th><th>کاربر</th><th>امتیاز</th></tr></thead><tbody>'+data.map((u,i)=>`<tr><td>${i+1}</td><td>${safe(u.display_name||'کاربر')}</td><td>${u.points||0}</td></tr>`).join('')+'</tbody></table>':'هنوز کاربری ثبت نشده است.';}catch(e){$('leaderboard').textContent='جدول پس از اجرای اسکریپت پایگاه داده فعال می‌شود.'}}
 async function loadMyPoints(){if(!sb||!currentUser)return;const {data,error}=await sb.from('profiles').select('points').eq('id',currentUser.id).single();if(!error)$('myPoints').textContent=data.points??0;}
 function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
