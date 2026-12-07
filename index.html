@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -51,15 +52,72 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;paddin
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 let sb=null, currentUser=null, selected={};
+let matchesRequestId=0;
 const $=id=>document.getElementById(id);
+
 function authTab(t){$('loginFields').classList.toggle('hidden',t!=='login');$('registerFields').classList.toggle('hidden',t!=='register');$('loginTab').classList.toggle('active',t==='login');$('registerTab').classList.toggle('active',t==='register');$('authMessage').textContent='';}
 function msg(s,kind='error'){const el=$('authMessage');el.className=kind;el.textContent=s;}
-function saveSupabase(){const url=$('sbUrl').value.trim(),key=$('sbKey').value.trim();if(!url.startsWith('https://')||!key){$('connectionStatus').textContent='آدرس و کلید عمومی معتبر وارد کن.';return}localStorage.setItem('bet_sb_url',url);localStorage.setItem('bet_sb_key',key);initSupabase();}
-function initSupabase(){const url=localStorage.getItem('bet_sb_url'),key=localStorage.getItem('bet_sb_key');if(!url||!key||!window.supabase)return;sb=window.supabase.createClient(url,key);$('sbUrl').value=url;$('sbKey').value=key;$('connectionStatus').textContent='تنظیمات ذخیره شد؛ در حال بررسی نشست...';sb.auth.getSession().then(({data})=>{currentUser=data.session?.user||null;refreshSessionUI();$('connectionStatus').textContent='کلاینت Supabase آماده است.';loadLeaderboard();loadMatches();if(currentUser)loadMyPoints();}).catch(e=>{$('connectionStatus').textContent='خطا در اتصال: '+e.message;});}
-async function register(){if(!sb){msg('ابتدا اتصال Supabase را تنظیم کن.');return}const name=$('displayName').value.trim(),email=$('newEmail').value.trim(),password=$('newPassword').value;if(!name||!email||password.length<8){msg('نام، ایمیل معتبر و رمز حداقل ۸ نویسه لازم است.');return}const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:name}}});if(error){msg(error.message);return}msg('درخواست ثبت‌نام ارسال شد. اگر تأیید ایمیل فعال باشد، ایمیل خود را بررسی کن.','success');}
-async function login(){if(!sb){msg('ابتدا اتصال Supabase را تنظیم کن.');return}const {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){msg(error.message);return}currentUser=data.user;refreshSessionUI();msg('با موفقیت وارد شدی.','success');loadLeaderboard();loadMyPoints();}
-async function logout(){if(sb)await sb.auth.signOut();currentUser=null;refreshSessionUI();}
-function refreshSessionUI(){$('sessionLabel').textContent=currentUser?(currentUser.user_metadata?.display_name||currentUser.email):'مهمان';$('logoutBtn').classList.toggle('hidden',!currentUser);$('authPanel').classList.toggle('hidden',!!currentUser);if(!currentUser)$('myPoints').textContent='—';}
+
+function saveSupabase(){
+ const url=$('sbUrl').value.trim(),key=$('sbKey').value.trim();
+ if(!url.startsWith('https://')||!key){$('connectionStatus').textContent='آدرس و کلید عمومی معتبر وارد کن.';return}
+ localStorage.setItem('bet_sb_url',url);
+ localStorage.setItem('bet_sb_key',key);
+ initSupabase();
+}
+
+function initSupabase(){
+ const url=localStorage.getItem('bet_sb_url'),key=localStorage.getItem('bet_sb_key');
+ if(!url||!key||!window.supabase)return;
+ sb=window.supabase.createClient(url,key);
+ $('sbUrl').value=url;
+ $('sbKey').value=key;
+ $('connectionStatus').textContent='کلاینت Supabase آماده است.';
+ sb.auth.getSession().then(({data})=>{
+  currentUser=data.session?.user||null;
+  refreshSessionUI();
+  $('connectionStatus').textContent='کلاینت Supabase آماده است.';
+  loadLeaderboard();
+  loadMatches();
+  if(currentUser)loadMyPoints();
+ }).catch(e=>{
+  $('connectionStatus').textContent='خطا در اتصال: '+e.message;
+ });
+}
+
+async function register(){
+ if(!sb){msg('ابتدا اتصال Supabase را تنظیم کن.');return}
+ const name=$('displayName').value.trim(),email=$('newEmail').value.trim(),password=$('newPassword').value;
+ if(!name||!email||password.length<8){msg('نام، ایمیل معتبر و رمز حداقل ۸ نویسه لازم است.');return}
+ const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:name}}});
+ if(error){msg(error.message);return}
+ msg('درخواست ثبت‌نام ارسال شد. اگر تأیید ایمیل فعال باشد، ایمیل خود را بررسی کن.','success');
+}
+
+async function login(){
+ if(!sb){msg('ابتدا اتصال Supabase را تنظیم کن.');return}
+ const {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+ if(error){msg(error.message);return}
+ currentUser=data.user;
+ refreshSessionUI();
+ msg('با موفقیت وارد شدی.','success');
+ loadLeaderboard();
+ loadMyPoints();
+}
+
+async function logout(){
+ if(sb)await sb.auth.signOut();
+ currentUser=null;
+ refreshSessionUI();
+}
+
+function refreshSessionUI(){
+ $('sessionLabel').textContent=currentUser?(currentUser.user_metadata?.display_name||currentUser.email):'مهمان';
+ $('logoutBtn').classList.toggle('hidden',!currentUser);
+ $('authPanel').classList.toggle('hidden',!!currentUser);
+ if(!currentUser)$('myPoints').textContent='—';
+}
+
 // مسابقات فقط از Edge Function امن swift-function دریافت می‌شوند.
 // دریافت مسابقات برای مهمان آزاد است؛ ثبت پیش‌بینی به ورود کاربر نیاز دارد.
 async function api(path,opts={}){
@@ -68,48 +126,178 @@ async function api(path,opts={}){
   const {data:{session}}=await sb.auth.getSession();
   if(!session?.access_token)throw Error('برای ثبت پیش‌بینی ابتدا وارد حساب کاربری شو.');
  }
- const {data,error}=await sb.functions.invoke('swift-function',{body:{action:path,...(opts.body||{})}});
+ const {data,error}=await sb.functions.invoke('swift-function',{
+  body:{action:path,...(opts.body||{})}
+ });
  if(error){
   let detail=error.message||'خطای ارتباط با تابع';
-  try{const ctx=error.context;if(ctx&&typeof ctx.clone==='function'){const body=await ctx.clone().json();detail=body.error||body.message||detail;}}
-  catch(_){}
+  try{
+   const ctx=error.context;
+   if(ctx&&typeof ctx.clone==='function'){
+    const body=await ctx.clone().json();
+    detail=body.error||body.message||detail;
+   }
+  }catch(_){}
   throw Error(detail);
  }
  if(data?.success===false)throw Error(data.error||data.message||'تابع درخواست را نپذیرفت.');
  return data;
 }
+
 async function loadMatches(){
- if(!sb){$('matchStatus').textContent='ابتدا Supabase را متصل کن.';return;}
- $('matchStatus').textContent='در حال دریافت مسابقات از swift-function...';
+ if(!sb){
+  $('matchStatus').textContent='ابتدا Supabase را متصل کن.';
+  return;
+ }
+
+ // هر درخواست شناسه مستقل دارد تا پاسخ قدیمی جایگزین نتیجه جدید نشود.
+ const requestId=++matchesRequestId;
+
+ // کد لیگ را قبل از ارسال درخواست ثبت می‌کنیم.
+ const chosen=$('competition').value;
+
+ $('matchStatus').textContent='در حال دریافت مسابقات لیگ '+chosen+' از swift-function...';
  $('matches').innerHTML='';
+
  try{
-  const data=await api('matches');
+  // اصلاح اصلی: ارسال competition_code به Edge Function
+  const data=await api('matches',{
+   body:{competition_code:chosen}
+  });
+
+  // اگر در این فاصله درخواست جدیدتری ارسال شده، پاسخ قبلی نادیده گرفته شود.
+  if(requestId!==matchesRequestId)return;
+
   let games=Array.isArray(data.matches)?data.matches:[];
-  const chosen=$('competition').value;
+
   games=games.filter(g=>!g.competition_code||g.competition_code===chosen);
-  if(!games.length){$('matchStatus').textContent='برای این لیگ در بازه فعلی مسابقه‌ای پیدا نشد.';return;}
-  $('matchStatus').textContent=`${data.count??games.length} مسابقه از تابع دریافت شد؛ ${games.length} مسابقه مربوط به لیگ انتخاب‌شده است.`;
+
+  if(!games.length){
+   $('matchStatus').textContent='برای این لیگ در بازه فعلی مسابقه‌ای پیدا نشد.';
+   return;
+  }
+
+  $('matchStatus').textContent=
+   `${data.count??games.length} مسابقه از تابع دریافت شد؛ ${games.length} مسابقه مربوط به لیگ انتخاب‌شده است.`;
+
   games.forEach(g=>renderMatch(g));
- }catch(e){$('matchStatus').textContent='خطا در دریافت مسابقات: '+e.message;}
+
+ }catch(e){
+  if(requestId!==matchesRequestId)return;
+  $('matchStatus').textContent='خطا در دریافت مسابقات: '+e.message;
+ }
 }
+
 function renderMatch(g){
- const el=document.createElement('div');el.className='match';
- const date=g.kickoff?new Date(g.kickoff).toLocaleString('fa-IR',{dateStyle:'medium',timeStyle:'short'}):'زمان نامشخص';
+ const el=document.createElement('div');
+ el.className='match';
+
+ const date=g.kickoff?
+  new Date(g.kickoff).toLocaleString('fa-IR',{dateStyle:'medium',timeStyle:'short'}):
+  'زمان نامشخص';
+
  const code=g.competition_code||'';
- const hasScore=g.home_score!==null&&g.home_score!==undefined&&g.away_score!==null&&g.away_score!==undefined;
- const score=hasScore?`<div class="small" style="text-align:center">نتیجه: ${safe(g.home_score)} - ${safe(g.away_score)}</div>`:'';
- el.innerHTML=`<div class="matchtop"><span>${safe(code||'مسابقه')}</span><span>${safe(date)}</span></div><div class="teams"><div class="team">${safe(g.home_team||'میزبان')}</div><div class="vs">VS</div><div class="team">${safe(g.away_team||'میهمان')}</div></div>${score}<div class="small">وضعیت: ${safe(g.status||'نامشخص')}</div><div class="choices"><button class="choice" data-v="HOME">۱ · میزبان</button><button class="choice" data-v="DRAW">X · مساوی</button><button class="choice" data-v="AWAY">۲ · میهمان</button></div><button class="btn secondary" style="margin-top:9px;width:100%" ${g.status!=='SCHEDULED'?'disabled':''}>ثبت پیش‌بینی رایگان</button>`;
+
+ const hasScore=
+  g.home_score!==null&&g.home_score!==undefined&&
+  g.away_score!==null&&g.away_score!==undefined;
+
+ const score=hasScore?
+  `<div class="small" style="text-align:center">نتیجه: ${safe(g.home_score)} - ${safe(g.away_score)}</div>`:'';
+
+ el.innerHTML=`
+ <div class="matchtop"><span>${safe(code||'مسابقه')}</span><span>${safe(date)}</span></div>
+ <div class="teams">
+ <div class="team">${safe(g.home_team||'میزبان')}</div>
+ <div class="vs">VS</div>
+ <div class="team">${safe(g.away_team||'میهمان')}</div>
+ </div>
+ ${score}
+ <div class="small">وضعیت: ${safe(g.status||'نامشخص')}</div>
+ <div class="choices">
+ <button class="choice" data-v="HOME">۱ · میزبان</button>
+ <button class="choice" data-v="DRAW">X · مساوی</button>
+ <button class="choice" data-v="AWAY">۲ · میهمان</button>
+ </div>
+ <button class="btn secondary" style="margin-top:9px;width:100%" ${g.status!=='SCHEDULED'?'disabled':''}>ثبت پیش‌بینی رایگان</button>`;
+
  let pick=null;
- el.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{pick=b.dataset.v;el.querySelectorAll('.choice').forEach(x=>x.classList.toggle('active',x===b));});
+
+ el.querySelectorAll('.choice').forEach(b=>{
+  b.onclick=()=>{
+   pick=b.dataset.v;
+   el.querySelectorAll('.choice').forEach(x=>x.classList.toggle('active',x===b));
+  };
+ });
+
  el.querySelector('.btn').onclick=async()=>{
   if(!pick)return alert('اول نتیجه را انتخاب کن.');
-  try{await api('predict',{body:{match_id:String(g.id),prediction:pick}});alert('پیش‌بینی ذخیره شد.');loadMyPoints();}
-  catch(e){alert('ذخیره انجام نشد: '+e.message);}
+
+  try{
+   await api('predict',{
+    body:{
+     match_id:String(g.id),
+     prediction:pick
+    }
+   });
+   alert('پیش‌بینی ذخیره شد.');
+   loadMyPoints();
+  }catch(e){
+   alert('ذخیره انجام نشد: '+e.message);
+  }
  };
+
  $('matches').appendChild(el);
 }
-async function loadLeaderboard(){if(!sb)return;try{const {data,error}=await sb.from('profiles').select('display_name,points').order('points',{ascending:false}).limit(10);if(error)throw error;$('leaderboard').innerHTML=data.length?'<table><thead><tr><th>رتبه</th><th>کاربر</th><th>امتیاز</th></tr></thead><tbody>'+data.map((u,i)=>`<tr><td>${i+1}</td><td>${safe(u.display_name||'کاربر')}</td><td>${u.points||0}</td></tr>`).join('')+'</tbody></table>':'هنوز کاربری ثبت نشده است.';}catch(e){$('leaderboard').textContent='جدول پس از اجرای اسکریپت پایگاه داده فعال می‌شود.'}}
-async function loadMyPoints(){if(!sb||!currentUser)return;const {data,error}=await sb.from('profiles').select('points').eq('id',currentUser.id).single();if(!error)$('myPoints').textContent=data.points??0;}
-function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-const savedUrl=localStorage.getItem('bet_sb_url'),savedKey=localStorage.getItem('bet_sb_key');if(savedUrl)$('sbUrl').value=savedUrl;if(savedKey)$('sbKey').value=savedKey;initSupabase();
-</script></body></html>
+
+async function loadLeaderboard(){
+ if(!sb)return;
+ try{
+  const {data,error}=await sb.from('profiles')
+   .select('display_name,points')
+   .order('points',{ascending:false})
+   .limit(10);
+
+  if(error)throw error;
+
+  $('leaderboard').innerHTML=data.length?
+   '<table><thead><tr><th>رتبه</th><th>کاربر</th><th>امتیاز</th></tr></thead><tbody>'+
+   data.map((u,i)=>`<tr><td>${i+1}</td><td>${safe(u.display_name||'کاربر')}</td><td>${u.points||0}</td></tr>`).join('')+
+   '</tbody></table>':
+   'هنوز کاربری ثبت نشده است.';
+
+ }catch(e){
+  $('leaderboard').textContent='جدول پس از اجرای اسکریپت پایگاه داده فعال می‌شود.';
+ }
+}
+
+async function loadMyPoints(){
+ if(!sb||!currentUser)return;
+ const {data,error}=await sb.from('profiles')
+  .select('points')
+  .eq('id',currentUser.id)
+  .single();
+
+ if(!error)$('myPoints').textContent=data.points??0;
+}
+
+function safe(s){
+ return String(s??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ }[c]));
+}
+
+const savedUrl=localStorage.getItem('bet_sb_url');
+const savedKey=localStorage.getItem('bet_sb_key');
+
+if(savedUrl)$('sbUrl').value=savedUrl;
+if(savedKey)$('sbKey').value=savedKey;
+
+initSupabase();
+</script>
+</body>
+</html>
