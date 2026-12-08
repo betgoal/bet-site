@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070d18">
+<meta name="theme-color" content="#060b14">
 <meta name="description" content="بِت؛ پلتفرم فارسی ورزش، پیش‌بینی رایگان و سرگرمی امتیازی">
 <title>بِت | دنیای ورزش و سرگرمی</title>
 <style>
@@ -44,11 +44,47 @@ header{background:rgba(7,13,24,.88);backdrop-filter:blur(18px);border-bottom:1px
 @media(max-width:780px){.layout{grid-template-columns:1fr}.sports{grid-template-columns:repeat(2,minmax(0,1fr))}.sport{min-height:120px;padding:13px}.hero{padding:22px;min-height:190px}.feature-grid{grid-template-columns:1fr}}
 @media(max-width:390px){.sports{gap:8px}.sport{padding:11px}.sport strong{width:44px;height:44px}}
 
+
+/* BET PRO — visual refresh */
+:root{--bg:#060b14;--panel:#0e1928;--panel2:#14243a;--line:#263c54;--green:#32ed98;--muted:#9aadc2;--white:#f5f8ff;--gold:#e8c477;--cyan:#73d4f0;--shadow:0 18px 48px rgba(0,0,0,.28)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}body{min-height:100vh;background:radial-gradient(ellipse at 15% -5%,rgba(28,111,79,.24),transparent 34%),radial-gradient(ellipse at 100% 20%,rgba(48,79,139,.20),transparent 32%),linear-gradient(180deg,#07101c,#060b14 58%,#080f1b);background-attachment:fixed;color:var(--white)}
+.wrap{max-width:1320px;padding-inline:clamp(14px,3vw,30px)}header{background:rgba(5,11,20,.84);backdrop-filter:blur(20px);border-bottom:1px solid rgba(115,151,185,.16);box-shadow:0 8px 30px #0002}nav{min-height:76px}.brand{font-size:27px;gap:12px;letter-spacing:.1px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#4bffad,#0da866);box-shadow:0 0 30px #20d98545;color:#052316;font-size:23px}.pill{display:inline-flex;align-items:center;padding:5px 11px;border:1px solid #ffffff18;background:#ffffff09;border-radius:99px;color:#c4d5e6;font-size:10px;letter-spacing:1px}
+main{padding-top:30px}.hero{min-height:255px;padding:clamp(24px,5vw,48px);border-radius:28px;border:1px solid rgba(69,205,143,.34);background:radial-gradient(circle at 82% 35%,rgba(40,215,139,.17),transparent 27%),linear-gradient(115deg,#102f2b 0%,#102238 58%,#17223a 100%);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center}.hero:after{font-size:clamp(120px,22vw,260px);left:5%;top:0;color:#eafff707}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.35;max-width:800px;margin:12px 0}.hero .muted{font-size:clamp(13px,1.5vw,16px);max-width:700px;color:#c0d0df}.section-kicker{font-size:10px;letter-spacing:1.8px;color:var(--green);font-weight:900}.hero-actions{gap:9px;margin-top:22px}.hero-actions .pill{font-size:11px;padding:7px 13px}.section-heading{margin:28px 2px 15px;align-items:center}.section-heading h2{font-size:23px;margin-top:4px}.section-heading>.muted{font-size:12px}
+.sports{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}.sport{min-height:150px;padding:18px 20px;border-radius:21px;text-align:right;background:linear-gradient(145deg,rgba(24,43,65,.98),rgba(12,23,38,.98));border:1px solid rgba(109,145,179,.23);box-shadow:0 10px 28px #0002;transition:transform .22s,border-color .22s,box-shadow .22s}.sport:hover{transform:translateY(-5px);border-color:#32ed98a6;box-shadow:0 18px 35px #0005,0 0 0 1px #32ed9814}.sport strong{display:grid;place-items:center;width:56px;height:56px;border-radius:17px;font-size:31px;background:linear-gradient(145deg,#ffffff14,#ffffff05);border:1px solid #ffffff0d;margin-bottom:11px}.sport span{font-size:12px;color:#9eb2c7;margin-top:5px}.sport:after{left:18px;bottom:15px;color:var(--green);font-size:22px}.sport[data-sport="cards"],.sport[data-sport="casino"]{background:linear-gradient(145deg,#302a20,#171e2b);border-color:#80683b66}.sport[data-sport="cards"] strong,.sport[data-sport="casino"] strong{background:#e8bd6215}
+.layout{grid-template-columns:minmax(0,1.65fr) minmax(285px,.78fr);gap:20px;align-items:start}.panel{padding:clamp(16px,2.2vw,24px);margin-bottom:18px;border-radius:22px;background:linear-gradient(155deg,rgba(17,31,49,.97),rgba(10,20,34,.98));border:1px solid rgba(104,139,174,.19);box-shadow:var(--shadow)}.panel h2{font-size:23px}.panel h3{font-size:18px}.panel .row.between{align-items:center;margin-bottom:18px}.field input,.field select,.field textarea,.league{min-height:47px;border-radius:13px;background:#081422;border-color:#2b425b;padding:11px 14px;outline:none;transition:border-color .2s,box-shadow .2s}.field input:focus,.field select:focus,.field textarea:focus,.league:focus{border-color:var(--green);box-shadow:0 0 0 3px #32ed9819}.field label{font-size:12px;color:#c6d5e5}.btn{border-radius:13px;padding:11px 18px;font-size:13px;font-weight:800;background:linear-gradient(135deg,#45f5a4,#18bd76);box-shadow:0 7px 20px #20c56b24;transition:transform .18s,filter .18s}.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}.btn.secondary{background:linear-gradient(145deg,#20364e,#17283d);border:1px solid #3b536d;color:#eaf3fc;box-shadow:none}.tabs{padding:5px;border-radius:14px;background:#091523;border:1px solid #233a51}.tab{flex:1;border:0;border-radius:10px;padding:9px 12px;background:transparent}.tab.active{background:linear-gradient(135deg,#174b37,#123b30);border:1px solid #32ed984d;color:#a8f6cd}.choice{min-height:43px;border-radius:12px;background:#1a2c41;border-color:#334b64;font-size:12px;font-weight:700;transition:all .16s}.choice.active{background:linear-gradient(135deg,#16533a,#123d30);border-color:var(--green);color:#b4f8d1;box-shadow:inset 0 0 0 1px #32ed9825}.choice:disabled{opacity:.35}
+.match{padding:17px;margin:13px 0;border-radius:18px;background:linear-gradient(130deg,#172b42,#101e30);border:1px solid #304963;box-shadow:0 8px 24px #0002;transition:border-color .2s,transform .2s}.match:hover{border-color:#4c806e;transform:translateY(-2px)}.matchtop{font-size:11px;color:#a9bdd1}.teams{margin:20px 0 16px;gap:12px}.team{font-size:clamp(14px,2vw,18px);line-height:1.5}.vs{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#32ed9813;border:1px solid #32ed9835;color:var(--green);font-size:11px}.match .small{font-size:11px;line-height:1.8}.match .submitPrediction{margin-top:13px!important}.predictionMessage{display:block;margin-top:8px;min-height:20px}.admin-stats{gap:10px}.stat{border-radius:15px;background:linear-gradient(145deg,#101f31,#0a1625);border-color:#2c435b;padding:14px}.stat b{font-size:26px;color:var(--gold)}
+#leaderboard table{border-collapse:separate;border-spacing:0 5px}#leaderboard th{font-size:11px;color:#9fb4c9;border:0;padding:9px}#leaderboard td{background:#0b1928;border:0;padding:11px 9px}#leaderboard tr td:first-child{border-radius:0 10px 10px 0;color:var(--green);font-weight:800}#leaderboard tr td:last-child{border-radius:10px 0 0 10px;color:var(--gold);font-weight:800}
+.ad{border-radius:17px;background:linear-gradient(110deg,#172b40,#111e30);border:1px solid #506b80;padding:14px}.ad img{width:112px;height:82px;border-radius:12px}.notice{border-radius:15px;line-height:2;background:linear-gradient(110deg,#2c281d,#1c1c1a);border-color:#76633c;color:#ead69e;padding:15px 18px}.success,.error{border-radius:13px;line-height:1.8}.category-hero{padding:24px;border-radius:20px;background:radial-gradient(circle at 90% 20%,#2fe69a1c,transparent 30%),linear-gradient(120deg,#143a31,#14243b);border-color:#36765c}.feature-grid{gap:13px}.feature-card{border-radius:17px;padding:18px;background:linear-gradient(145deg,#12253a,#0b1726);border-color:#2b435a}.feature-card strong{font-size:14px}.game-stage{border-radius:20px;padding:26px;background:radial-gradient(circle at 50% 35%,#174b3e,#101d2d 68%);border-color:#34775b}.demo-card{border-radius:15px}
+footer{margin-top:32px;padding:27px 0;border-top:1px solid #263b51;background:#060c15;color:#8da2b8}footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sports{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:220px}.panel{border-radius:19px}}
+@media(max-width:480px){nav{min-height:66px}.brand{font-size:23px}.brand .pill{display:none}.logo{width:41px;height:41px}.sports{gap:9px}.sport{min-height:128px;padding:13px;border-radius:17px}.sport strong{width:48px;height:48px;font-size:27px;border-radius:14px}.sport:after{left:12px;bottom:9px}.hero{padding:22px 18px;border-radius:22px}.hero h1{font-size:29px}.hero-actions .pill{font-size:10px}.panel{padding:15px}.match{padding:14px}.teams{gap:6px}.team{font-size:13px}.choices{gap:5px}.choice{font-size:11px;padding:7px 3px}.section-heading h2{font-size:20px}.section-heading>.muted{max-width:115px;text-align:left}.ad img{width:84px;height:72px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+
+/* BET PRO — مدیریت و نمایش بنرهای ویژه */
+.top-ad-slot:empty{display:none}
+.top-ad-slot{margin:0 0 20px}
+.ad{overflow:hidden;gap:18px;min-height:110px}
+.ad-hero{display:block;padding:0;border:1px solid rgba(50,237,152,.42);border-radius:22px;background:linear-gradient(110deg,#102c29,#12223a);box-shadow:0 16px 42px rgba(0,0,0,.28)}
+.ad-hero .ad-link{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(220px,.8fr);align-items:stretch;min-height:190px;color:inherit;text-decoration:none}
+.ad-hero img{width:100%;height:100%;min-height:190px;max-height:270px;object-fit:cover;border-radius:0}
+.ad-hero .ad-copy{padding:22px;display:flex;flex-direction:column;justify-content:center;gap:7px}
+.ad-hero .ad-copy strong{font-size:clamp(19px,3vw,28px);line-height:1.5;color:#f5fff9}
+.ad-hero .ad-copy .small{font-size:13px;line-height:1.9}
+.ad-hero:not(:has(img)){min-height:130px}
+.ad-hero:not(:has(img)) .ad-copy{min-height:130px}
+.ad-hero a:hover .ad-copy strong{color:var(--green)}
+.ad:not(.ad-hero) .ad-link{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+.ad:not(.ad-hero) .ad-copy strong{display:block;margin-bottom:4px}
+@media(max-width:650px){.ad-hero .ad-link{grid-template-columns:1fr}.ad-hero img{min-height:145px;max-height:190px}.ad-hero .ad-copy{padding:15px}.top-ad-slot{margin-bottom:14px}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav><div class="brand"><span class="logo">B</span> بِت <span class="pill">SPORTS & PLAY</span></div><div class="row"><span id="sessionLabel" class="muted">مهمان</span><button id="logoutBtn" class="btn secondary hidden" type="button">خروج</button></div></nav></div></header>
 <main class="wrap">
+<div id="topAds" class="top-ad-slot"></div>
 <section class="hero"><div class="section-kicker">دنیای ورزش و سرگرمی فارسی</div><h1>بازی کن، رقابت کن، در بِت بدرخش!</h1><div class="muted">خانه‌ای برای دنبال‌کردن ورزش‌ها، پیش‌بینی رایگان مسابقات و تجربه بازی‌های تمرینی؛ با امتیاز مجازی و بدون پول واقعی.</div><div class="hero-actions"><span class="pill">✦ رقابت دوستانه</span><span class="pill">🏆 جدول امتیازات</span><span class="pill">🔒 محیط امن کاربران</span></div></section>
 
 <div class="section-heading"><div><div class="section-kicker">EXPLORE بِت</div><h2>دسته‌بندی‌ها</h2></div><span class="muted">جهان مورد علاقه‌ات را انتخاب کن</span></div>
@@ -61,7 +97,6 @@ header{background:rgba(7,13,24,.88);backdrop-filter:blur(18px);border-bottom:1px
 <button class="sport" type="button" data-sport="casino"><strong>🎲</strong>بازی‌های شانسی<span>نسخه نمایشی بدون پول</span></button>
 </section>
 
-<div id="topAds"></div>
 <div class="layout">
 <section id="footballSection">
  <div id="categoryPage" class="panel hidden">
@@ -89,12 +124,12 @@ header{background:rgba(7,13,24,.88);backdrop-filter:blur(18px);border-bottom:1px
  </div>
  <div class="panel"><h3>امتیاز من</h3><div id="myPoints" style="font-size:30px;color:var(--green);font-weight:bold">—</div><div class="small">برای هر پیش‌بینی درست ۳ امتیاز؛ بدون ارزش نقدی.</div></div>
  <div class="panel hidden" id="adminPanel">
-  <div class="section-kicker">CONTROL CENTER</div><h3>داشبورد مدیریت</h3><div class="small">دسترسی این بخش در سمت سرور و بر اساس فهرست مدیران کنترل می‌شود.</div>
+  <div class="section-kicker">CONTROL CENTER</div><h3>داشبورد مدیریت</h3><div class="small">فقط حساب مدیر تأییدشده در سرور اجازه ثبت و حذف تبلیغ را دارد؛ کاربران عادی فقط بنر را می‌بینند.</div>
   <div id="adminStats" class="admin-stats" style="margin:12px 0"></div>
   <h3>ثبت تبلیغ</h3>
   <div class="field"><label for="adTitle">عنوان تبلیغ</label><input id="adTitle" maxlength="120"></div>
   <div class="field"><label for="adBody">متن تبلیغ</label><textarea id="adBody" rows="2" maxlength="500"></textarea></div>
-  <div class="field"><label for="adImage">آدرس تصویر (اختیاری، https)</label><input id="adImage" type="url"></div>
+  <div class="field"><label for="adImage">لینک مستقیم عکس تبلیغ (https)</label><input id="adImage" type="url"></div>
   <div class="field"><label for="adTarget">لینک مقصد (اختیاری، https)</label><input id="adTarget" type="url"></div>
   <div class="field"><label for="adPlacement">جایگاه</label><select id="adPlacement"><option value="top">بالای صفحه</option><option value="bottom">پایین صفحه</option></select></div>
   <button class="btn" id="saveAdBtn" type="button">ذخیره تبلیغ</button><div id="adminMessage" class="small"></div>
@@ -158,7 +193,7 @@ async function invoke(action, payload={}) {
   return data;
 }
 function refreshSessionUI() {
-  $("sessionLabel").textContent=currentUser ? "عضو واردشده" : "مهمان";
+  $("sessionLabel").textContent=currentUser ? (currentUser.user_metadata?.display_name||currentUser.email||"کاربر") : "مهمان";
   $("logoutBtn").classList.toggle("hidden",!currentUser);
   $("authPanel").classList.toggle("hidden",!!currentUser);
   if(!currentUser) $("myPoints").textContent="—";
@@ -197,8 +232,7 @@ async function loadMyPoints() {
 }
 async function loadLeaderboard() {
   if(!sb) return;
-  // دریافت رتبه‌بندی از تابع امن؛ حساب مدیر در خروجی عمومی وجود ندارد.
-  const {data,error}=await sb.rpc("get_public_leaderboard");
+  const {data,error}=await sb.from("profiles").select("display_name,points").order("points",{ascending:false}).limit(10);
   if(error) { $("leaderboard").textContent="جدول رتبه‌بندی در دسترس نیست."; return; }
   $("leaderboard").innerHTML=data?.length
     ? "<table><thead><tr><th>رتبه</th><th>کاربر</th><th>امتیاز</th></tr></thead><tbody>"+data.map((u,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(u.display_name||"کاربر")}</td><td>${Number(u.points)||0}</td></tr>`).join("")+"</tbody></table>"
@@ -238,7 +272,7 @@ function renderMatch(match) {
     <div class="matchtop"><span>${escapeHtml(leagueNames[match.competition_code]||match.competition_code||"مسابقه")}</span><span>${escapeHtml(formatKickoff(match.kickoff))}</span></div>
     <div class="teams"><div class="team">${escapeHtml(match.home_team||"میزبان")}</div><div class="vs">VS</div><div class="team">${escapeHtml(match.away_team||"میهمان")}</div></div>
     ${hasScore?`<div class="small" style="text-align:center">نتیجه: ${escapeHtml(match.home_score)} - ${escapeHtml(match.away_score)}</div>`:""}
-    <div class="small">وضعیت: ${escapeHtml(match.status||"نامشخص")}</div>
+    <div class="small">وضعیت مسابقه: ${escapeHtml(match.status||"نامشخص")}</div>
     <div class="choices"><button type="button" class="choice" data-v="HOME" ${canPredict?"":"disabled"}>۱ · میزبان</button><button type="button" class="choice" data-v="DRAW" ${canPredict?"":"disabled"}>X · مساوی</button><button type="button" class="choice" data-v="AWAY" ${canPredict?"":"disabled"}>۲ · میهمان</button></div>
     <button type="button" class="btn secondary submitPrediction" style="margin-top:9px;width:100%" ${canPredict?"":"disabled"}>ثبت پیش‌بینی رایگان</button>
     <div class="small predictionMessage" aria-live="polite"></div>`;
@@ -290,12 +324,12 @@ async function loadAds() {
 function renderAds(containerId,ads) {
   const container=$(containerId); container.replaceChildren();
   ads.forEach(ad=>{
-    const item=document.createElement("div"); item.className="ad";
-    const image=ad.image_url?`<img src="${escapeHtml(ad.image_url)}" alt="">`:"";
-    const title=escapeHtml(ad.title||"تبلیغ");
+    const item=document.createElement("div"); item.className="ad"+(containerId==="topAds"?" ad-hero":"");
+    const image=ad.image_url?`<img src="${escapeHtml(ad.image_url)}" alt="${escapeHtml(ad.title||"بنر تبلیغاتی")}" loading="lazy">`:"";
+    const title=escapeHtml(ad.title||"تبلیغ ویژه");
     const body=escapeHtml(ad.body||"");
-    const link=ad.target_url?`<a href="${escapeHtml(ad.target_url)}" target="_blank" rel="noopener noreferrer">${title}</a>`:`<strong>${title}</strong>`;
-    item.innerHTML=`${image}<div>${link}<div class="small">${body}</div></div>`;
+    const content=`<div class="ad-copy"><span class="section-kicker">تبلیغ ویژه بِت</span><strong>${title}</strong><div class="small">${body}</div></div>`;
+    item.innerHTML=ad.target_url?`<a class="ad-link" href="${escapeHtml(ad.target_url)}" target="_blank" rel="noopener noreferrer">${image}${content}</a>`:`${image}${content}`;
     container.appendChild(item);
   });
 }
