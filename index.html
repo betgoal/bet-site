@@ -1,303 +1,418 @@
-
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>بِت | پیش‌بینی رایگان فوتبال</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070d18">
+<meta name="description" content="بِت؛ پلتفرم فارسی ورزش، پیش‌بینی رایگان و سرگرمی امتیازی">
+<title>بِت | دنیای ورزش و سرگرمی</title>
 <style>
 :root{--bg:#08111d;--panel:#111e2d;--panel2:#172638;--line:#293c50;--green:#20c56b;--muted:#9aabbd;--white:#f4f8fc}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;line-height:1.75}
-.wrap{max-width:1100px;margin:auto;padding:0 16px}header{background:#0d1927;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.wrap{max-width:1120px;margin:auto;padding:0 16px}header{background:#0d1927;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:25px;font-weight:900;display:flex;gap:9px;align-items:center}.logo{background:var(--green);color:#062012;border-radius:11px;width:38px;height:38px;display:grid;place-items:center}
-button,input,select{font:inherit}.btn{background:var(--green);color:#052012;border:0;border-radius:10px;padding:10px 15px;font-weight:bold;cursor:pointer}.btn.secondary{background:#26394d;color:#eef6ff;border:1px solid #3a526a}.btn:disabled{opacity:.45;cursor:not-allowed}
-main{padding:24px 0 50px}.hero{background:linear-gradient(120deg,#102d25,#122238);border:1px solid #2a503d;border-radius:19px;padding:23px;margin-bottom:18px}.hero h1{margin:4px 0 8px;font-size:clamp(25px,4vw,36px)}.muted{color:var(--muted);font-size:13px}
+button,input,select,textarea{font:inherit}.btn{background:var(--green);color:#052012;border:0;border-radius:10px;padding:10px 15px;font-weight:bold;cursor:pointer}.btn.secondary{background:#26394d;color:#eef6ff;border:1px solid #3a526a}.btn:disabled{opacity:.45;cursor:not-allowed}
+main{padding:22px 0 50px}.hero{background:linear-gradient(120deg,#102d25,#122238);border:1px solid #2a503d;border-radius:19px;padding:23px;margin-bottom:16px}.hero h1{margin:4px 0 8px;font-size:clamp(25px,4vw,36px)}.muted{color:var(--muted);font-size:13px}
 .layout{display:grid;grid-template-columns:1.5fr .8fr;gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:14px}.panel h2,.panel h3{margin:0 0 12px}
-.field{display:grid;gap:5px;margin:9px 0}.field label{font-size:13px;color:#c8d4e0}.field input,.field select{width:100%;background:#0b1725;border:1px solid #34495e;color:white;border-radius:9px;padding:10px}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.match{background:#142336;border:1px solid var(--line);border-radius:13px;padding:14px;margin:10px 0}.matchtop{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.teams{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center;margin:14px 0}.team{font-weight:bold}.vs{color:var(--green);font-weight:bold}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.choice{background:#22364b;color:white;border:1px solid #344b61;border-radius:9px;padding:8px;cursor:pointer}.choice.active{background:#17442e;border-color:var(--green);color:#a7f2c1}.small{font-size:11px;color:var(--muted)}
+.field{display:grid;gap:5px;margin:9px 0}.field label{font-size:13px;color:#c8d4e0}.field input,.field select,.field textarea,.league{width:100%;background:#0b1725;border:1px solid #34495e;color:white;border-radius:9px;padding:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.match{background:#142336;border:1px solid var(--line);border-radius:13px;padding:14px;margin:10px 0}.matchtop{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.teams{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center;margin:14px 0}.team{font-weight:bold}.vs{color:var(--green);font-weight:bold}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.choice{background:#22364b;color:white;border:1px solid #344b61;border-radius:9px;padding:8px;cursor:pointer}.choice.active{background:#17442e;border-color:var(--green);color:#a7f2c1}.small{font-size:11px;color:var(--muted)}
 .tabs{display:flex;gap:7px;margin-bottom:12px}.tab{background:#1b2b3d;color:#dbe6f1;border:1px solid var(--line);border-radius:9px;padding:8px 12px;cursor:pointer}.tab.active{background:#17442e;border-color:var(--green)}
 .notice{padding:11px;border:1px solid #715b2d;background:#302818;color:#f5dc9a;border-radius:10px;font-size:12px;margin:10px 0}.success{color:#a8f3c3;background:#1a3b2b;border:1px solid #276443;padding:10px;border-radius:9px;font-size:12px;margin:10px 0}.error{color:#ffd2d2;background:#3a2024;border:1px solid #69333a;padding:10px;border-radius:9px;font-size:12px;margin:10px 0}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:right;padding:8px 5px;border-bottom:1px solid var(--line)}th{color:#b7c8d8}.hidden{display:none!important}
+.sports{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.sport{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px;text-align:center;color:white;cursor:pointer}.sport strong{display:block;font-size:25px}.sport span{font-size:12px;color:var(--muted)}
+.ad{display:flex;gap:12px;align-items:center;background:#142336;border:1px dashed #47617a;border-radius:13px;padding:12px;margin:12px 0}.ad img{width:100px;height:75px;object-fit:cover;border-radius:8px}.ad a{color:#9df0bc;text-decoration:none}.admin-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat{background:#0b1725;border:1px solid var(--line);padding:12px;border-radius:10px}.stat b{display:block;color:var(--green);font-size:23px}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0}
-@media(max-width:780px){.layout{grid-template-columns:1fr}nav{flex-wrap:wrap;padding:9px 0}.hero{padding:18px}}
-</style></head>
+@media(max-width:780px){.layout{grid-template-columns:1fr}nav{flex-wrap:wrap;padding:9px 0}.hero{padding:18px}.sports{grid-template-columns:repeat(2,1fr)}}
+
+/* بِت پرو — لایه طراحی حرفه‌ای */
+:root{--bg:#070d18;--panel:#101b2b;--panel2:#17263a;--line:#263a50;--green:#25e58a;--muted:#9aacc0;--white:#f4f8ff;--gold:#e8bd62;--cyan:#63c8e8}
+body{background:radial-gradient(ellipse at 12% -10%,#123c35 0,transparent 35%),radial-gradient(ellipse at 95% 12%,#172746 0,transparent 32%),var(--bg);background-attachment:fixed}
+header{background:rgba(7,13,24,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(94,125,157,.22)}
+.wrap{max-width:1240px}.brand{letter-spacing:.2px}.logo{background:linear-gradient(145deg,#35f29a,#0cae67);box-shadow:0 0 24px #20c56b44;width:42px;height:42px;border-radius:13px}
+.hero{position:relative;overflow:hidden;min-height:218px;padding:30px;background:linear-gradient(112deg,rgba(10,48,39,.96),rgba(14,29,50,.96) 62%,rgba(26,38,59,.94));border:1px solid #326b55;border-radius:24px;box-shadow:0 20px 55px #0005}
+.hero:after{content:'بِت';position:absolute;left:4%;top:4%;font-size:clamp(90px,17vw,190px);font-weight:900;color:#ffffff08;line-height:1;pointer-events:none}
+.hero h1{max-width:720px;font-size:clamp(27px,4.4vw,43px);line-height:1.5}.hero .muted{max-width:650px;font-size:14px}
+.panel{background:linear-gradient(160deg,rgba(19,33,51,.98),rgba(12,23,38,.98));border:1px solid rgba(91,121,151,.25);border-radius:19px;box-shadow:0 12px 34px #0002}
+.sports{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.sport{position:relative;min-height:130px;overflow:hidden;text-align:right;padding:17px 18px;background:linear-gradient(145deg,#172a40,#101b2b);border:1px solid #344c63;border-radius:18px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.sport:hover{transform:translateY(-3px);border-color:#25e58a;box-shadow:0 12px 30px #0004}.sport strong{font-size:31px;display:inline-grid;place-items:center;width:52px;height:52px;border-radius:15px;background:#ffffff0b;margin-bottom:8px}.sport span{display:block;margin-top:3px}.sport:after{content:'↙';position:absolute;left:15px;bottom:12px;color:var(--green);font-size:20px}
+.sport[data-sport="cards"],.sport[data-sport="casino"]{background:linear-gradient(145deg,#302b22,#171f2c);border-color:#665637}.sport[data-sport="cards"] strong,.sport[data-sport="casino"] strong{background:#e8bd6218}
+.layout{grid-template-columns:minmax(0,1.55fr) minmax(280px,.75fr);gap:18px}.btn{background:linear-gradient(135deg,#3af19a,#17bd70);box-shadow:0 5px 18px #20c56b20}.btn.secondary{background:#1b2b40;box-shadow:none;border-color:#3a526a}.tab.active,.choice.active{background:#164a36;border-color:var(--green)}
+.match{background:linear-gradient(120deg,#172a40,#122033);border-color:#30485f}.stat b{color:var(--gold)}.notice{background:#28251b;border-color:#6c5b32;color:#f1d995}
+.section-kicker{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.5px}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:6px 0 14px}.section-heading h2{margin:0}.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:#ffffff0d;border:1px solid #ffffff16;color:#c9d8e7;font-size:11px}.gold{color:var(--gold)}
+.category-hero{padding:20px;border-radius:18px;background:linear-gradient(120deg,#142f2a,#17243a);border:1px solid #315747;margin-top:4px}.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.feature-card{padding:16px;border-radius:15px;background:#0d1928;border:1px solid #2a4057}.feature-card strong{display:block;margin-bottom:5px}.game-stage{background:radial-gradient(circle at 50% 40%,#173e39,#101c2b 65%);border:1px solid #2b6650;border-radius:18px;padding:22px;text-align:center;margin-top:14px}.game-multiplier{font-size:clamp(38px,9vw,64px);font-weight:900;color:var(--green);font-variant-numeric:tabular-nums}.game-status{min-height:28px;color:#c2d2e2;font-size:13px}.demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.demo-card{background:#142338;border:1px solid #334b63;border-radius:14px;padding:15px;text-align:center}.demo-card button{margin-top:8px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.sports{grid-template-columns:repeat(2,minmax(0,1fr))}.sport{min-height:120px;padding:13px}.hero{padding:22px;min-height:190px}.feature-grid{grid-template-columns:1fr}}
+@media(max-width:390px){.sports{gap:8px}.sport{padding:11px}.sport strong{width:44px;height:44px}}
+
+</style>
+</head>
 <body>
-<header><div class="wrap"><nav><div class="brand"><span class="logo">⚽</span> بِت</div><div class="row"><span id="sessionLabel" class="muted">مهمان</span><button id="logoutBtn" class="btn secondary hidden" onclick="logout()">خروج</button></div></nav></div></header>
+<header><div class="wrap"><nav><div class="brand"><span class="logo">B</span> بِت <span class="pill">SPORTS & PLAY</span></div><div class="row"><span id="sessionLabel" class="muted">مهمان</span><button id="logoutBtn" class="btn secondary hidden" type="button">خروج</button></div></nav></div></header>
 <main class="wrap">
-<section class="hero"><div style="color:var(--green);font-size:13px;font-weight:bold">پیش‌بینی رایگان فوتبال</div><h1>حدس بزن، امتیاز بگیر، در جدول بالا برو!</h1><div class="muted">مسابقات از تابع امن Supabase دریافت می‌شوند؛ پیش‌بینی‌ها و امتیازها در پایگاه داده ذخیره می‌شوند.</div></section>
+<section class="hero"><div class="section-kicker">دنیای ورزش و سرگرمی فارسی</div><h1>بازی کن، رقابت کن، در بِت بدرخش!</h1><div class="muted">خانه‌ای برای دنبال‌کردن ورزش‌ها، پیش‌بینی رایگان مسابقات و تجربه بازی‌های تمرینی؛ با امتیاز مجازی و بدون پول واقعی.</div><div class="hero-actions"><span class="pill">✦ رقابت دوستانه</span><span class="pill">🏆 جدول امتیازات</span><span class="pill">🔒 محیط امن کاربران</span></div></section>
+
+<div class="section-heading"><div><div class="section-kicker">EXPLORE بِت</div><h2>دسته‌بندی‌ها</h2></div><span class="muted">جهان مورد علاقه‌ات را انتخاب کن</span></div>
+<section class="sports" aria-label="دسته‌بندی بازی‌ها">
+<button class="sport" type="button" data-sport="football"><strong>⚽</strong>فوتبال<span>مسابقات و پیش‌بینی</span></button>
+<button class="sport" type="button" data-sport="volleyball"><strong>🏐</strong>والیبال<span>صفحه اختصاصی ورزش</span></button>
+<button class="sport" type="button" data-sport="basketball"><strong>🏀</strong>بسکتبال<span>لیگ‌ها و مسابقات</span></button>
+<button class="sport" type="button" data-sport="tennis"><strong>🎾</strong>تنیس<span>تورهای جهانی و نتایج</span></button>
+<button class="sport" type="button" data-sport="cards"><strong>🃏</strong>بازی‌های کارتی<span>سرگرمی تمرینی رایگان</span></button>
+<button class="sport" type="button" data-sport="casino"><strong>🎲</strong>بازی‌های شانسی<span>نسخه نمایشی بدون پول</span></button>
+</section>
+
+<div id="topAds"></div>
 <div class="layout">
-<section>
- <div class="panel"><div class="row between"><h2>مسابقات</h2><button class="btn secondary" onclick="loadMatches()">به‌روزرسانی</button></div>
- <div class="row" style="margin-bottom:10px"><select id="competition" aria-label="لیگ"><option value="PL">Premier League</option><option value="PD">La Liga</option><option value="BL1">Bundesliga</option><option value="SA">Serie A</option><option value="FL1">Ligue 1</option><option value="CL">Champions League</option></select><button class="btn" onclick="loadMatches()">نمایش بازی‌ها</button></div>
- <div id="matchStatus" class="muted">برای دریافت مسابقات، اتصال سرویس را در بخش تنظیمات انجام بده.</div><div id="matches"></div>
+<section id="footballSection">
+ <div id="categoryPage" class="panel hidden">
+  <button class="btn secondary" id="backToHomeBtn" type="button">← بازگشت به صفحه اصلی</button>
+  <div class="category-hero"><div class="section-kicker" id="categoryEyebrow">BET ARENA</div><h2 id="categoryPageTitle" style="margin:6px 0"></h2><div id="categoryPageText" class="muted"></div></div>
+  <div id="categoryPageContent"></div>
  </div>
- <div class="panel"><h3>جدول رتبه‌بندی</h3><div id="leaderboard" class="muted">پس از اتصال پایگاه داده نمایش داده می‌شود.</div></div>
+ <div class="panel">
+  <div class="row between"><div><div class="section-kicker">FOOTBALL CENTER</div><h2>مسابقات فوتبال</h2></div><button class="btn secondary" id="refreshBtn" type="button">به‌روزرسانی</button></div>
+  <div class="row" style="margin-bottom:10px">
+   <select id="competition" class="league" aria-label="لیگ">
+    <option value="PL">لیگ برتر انگلیس</option><option value="PD">لالیگا اسپانیا</option><option value="BL1">بوندس‌لیگا آلمان</option><option value="SA">سری آ ایتالیا</option><option value="FL1">لیگ یک فرانسه</option><option value="CL">لیگ قهرمانان اروپا</option>
+   </select><button class="btn" id="showMatchesBtn" type="button">نمایش بازی‌ها</button>
+  </div>
+  <div id="matchStatus" class="muted">در حال آماده‌سازی...</div><div id="matches"></div>
+ </div>
+ <div class="panel"><div class="section-kicker">LEADERBOARD</div><h3>جدول رتبه‌بندی</h3><div id="leaderboard" class="muted">در حال دریافت...</div></div>
 </section>
 <aside>
- <div class="panel" id="authPanel"><div class="tabs"><button class="tab active" id="loginTab" onclick="authTab('login')">ورود</button><button class="tab" id="registerTab" onclick="authTab('register')">ثبت‌نام</button></div>
- <div id="loginFields"><div class="field"><label>ایمیل</label><input id="email" type="email" placeholder="you@example.com"></div><div class="field"><label>رمز عبور</label><input id="password" type="password"></div><button class="btn" onclick="login()">ورود</button></div>
- <div id="registerFields" class="hidden"><div class="field"><label>نام نمایشی</label><input id="displayName" placeholder="نام شما"></div><div class="field"><label>ایمیل</label><input id="newEmail" type="email"></div><div class="field"><label>رمز عبور (حداقل ۸ نویسه)</label><input id="newPassword" type="password"></div><button class="btn" onclick="register()">ساخت حساب</button></div>
- <div id="authMessage"></div></div>
- <div class="panel"><h3>اتصال سرویس‌ها</h3><div class="small">فقط آدرس و کلید عمومی پروژه Supabase را وارد کن. توکن سرویس فوتبال در Secrets تابع سرور نگهداری می‌شود و نباید در این صفحه وارد شود.</div>
- <div class="field"><label>Supabase Project URL</label><input id="sbUrl" placeholder="https://xxxx.supabase.co"></div>
- <div class="field"><label>Supabase anon/public key</label><input id="sbKey" placeholder="eyJ..."></div>
- <button class="btn" onclick="saveSupabase()">ذخیره تنظیمات اتصال</button><div id="connectionStatus" class="small" style="margin-top:8px">اتصال تنظیم نشده</div>
- <div class="notice">کلید Football-Data فقط باید در Secrets تابع سرور ذخیره شود؛ آن را اینجا یا در کد عمومی وارد نکن.</div>
+ <div class="panel" id="authPanel">
+  <div class="tabs"><button class="tab active" id="loginTab" type="button">ورود</button><button class="tab" id="registerTab" type="button">ثبت‌نام</button></div>
+  <div id="loginFields"><div class="field"><label for="email">ایمیل</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="field"><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password"></div><button class="btn" id="loginBtn" type="button">ورود</button></div>
+  <div id="registerFields" class="hidden"><div class="field"><label for="displayName">نام نمایشی</label><input id="displayName" autocomplete="nickname" placeholder="نام شما"></div><div class="field"><label for="newEmail">ایمیل</label><input id="newEmail" type="email" autocomplete="email"></div><div class="field"><label for="newPassword">رمز عبور (حداقل ۸ نویسه)</label><input id="newPassword" type="password" autocomplete="new-password"></div><button class="btn" id="registerBtn" type="button">ساخت حساب</button></div>
+  <div id="authMessage"></div>
  </div>
- <div class="panel"><h3>امتیاز من</h3><div id="myPoints" style="font-size:30px;color:var(--green);font-weight:bold">—</div><div class="small">امتیاز فقط برای پیش‌بینی درست؛ بدون ارزش نقدی.</div></div>
+ <div class="panel"><h3>امتیاز من</h3><div id="myPoints" style="font-size:30px;color:var(--green);font-weight:bold">—</div><div class="small">برای هر پیش‌بینی درست ۳ امتیاز؛ بدون ارزش نقدی.</div></div>
+ <div class="panel hidden" id="adminPanel">
+  <div class="section-kicker">CONTROL CENTER</div><h3>داشبورد مدیریت</h3><div class="small">دسترسی این بخش در سمت سرور و بر اساس فهرست مدیران کنترل می‌شود.</div>
+  <div id="adminStats" class="admin-stats" style="margin:12px 0"></div>
+  <h3>ثبت تبلیغ</h3>
+  <div class="field"><label for="adTitle">عنوان تبلیغ</label><input id="adTitle" maxlength="120"></div>
+  <div class="field"><label for="adBody">متن تبلیغ</label><textarea id="adBody" rows="2" maxlength="500"></textarea></div>
+  <div class="field"><label for="adImage">آدرس تصویر (اختیاری، https)</label><input id="adImage" type="url"></div>
+  <div class="field"><label for="adTarget">لینک مقصد (اختیاری، https)</label><input id="adTarget" type="url"></div>
+  <div class="field"><label for="adPlacement">جایگاه</label><select id="adPlacement"><option value="top">بالای صفحه</option><option value="bottom">پایین صفحه</option></select></div>
+  <button class="btn" id="saveAdBtn" type="button">ذخیره تبلیغ</button><div id="adminMessage" class="small"></div>
+  <div id="adminAdList"></div>
+ </div>
 </aside>
 </div>
-<div class="notice">نسخه آزمایشی برای پیش‌بینی رایگان و امتیازی است. هیچ شرط پولی، کیف پول، واریز یا برداشت و جایزه نقدی ندارد. مسابقات ممکن است به محدودیت یا پوشش سرویس داده وابسته باشند.</div>
+<div id="bottomAds"></div>
+<div class="notice">تمام امتیازها صرفاً مجازی‌اند و ارزش نقدی ندارند. این نسخه فاقد شرط‌بندی پولی، کیف پول، واریز، برداشت و جایزه نقدی است. اطلاعات مسابقات ورزشی غیر از فوتبال تا زمان اتصال منبع معتبر، به‌صورت زنده نمایش داده نمی‌شوند.</div>
 </main>
-<footer><div class="wrap">بِت | نسخه فنی اولیه — برای استفاده عمومی نیازمند راه‌اندازی و بررسی امنیتی سرور است.</div></footer>
+<footer><div class="wrap">بِت | ورزش، رقابت و سرگرمی مسئولانه <span style="float:left">نسخه طراحی حرفه‌ای</span></div></footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-let sb=null, currentUser=null, selected={};
-let matchesRequestId=0;
-const $=id=>document.getElementById(id);
+"use strict";
 
-function authTab(t){$('loginFields').classList.toggle('hidden',t!=='login');$('registerFields').classList.toggle('hidden',t!=='register');$('loginTab').classList.toggle('active',t==='login');$('registerTab').classList.toggle('active',t==='register');$('authMessage').textContent='';}
-function msg(s,kind='error'){const el=$('authMessage');el.className=kind;el.textContent=s;}
+/* فقط URL پروژه و کلید عمومی (anon/publishable) را در این دو خط تنظیم کنید.
+   هرگز service_role یا FOOTBALL_DATA_TOKEN را اینجا قرار ندهید. */
+const SUPABASE_URL = "https://cwztupufircbvazxuevv.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_kWLpKnEpC9Begm5BH6Ae-Q_3-XFF1ng";
 
-function saveSupabase(){
- const url=$('sbUrl').value.trim(),key=$('sbKey').value.trim();
- if(!url.startsWith('https://')||!key){$('connectionStatus').textContent='آدرس و کلید عمومی معتبر وارد کن.';return}
- localStorage.setItem('bet_sb_url',url);
- localStorage.setItem('bet_sb_key',key);
- initSupabase();
+const $ = (id) => document.getElementById(id);
+let sb = null;
+let currentUser = null;
+let matchesRequestId = 0;
+let isAdmin = false;
+const leagueNames = {PL:"لیگ برتر انگلیس",PD:"لالیگا",BL1:"بوندس‌لیگا",SA:"سری آ ایتالیا",FL1:"لیگ یک فرانسه",CL:"لیگ قهرمانان اروپا"};
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
-function initSupabase(){
- const url=localStorage.getItem('bet_sb_url'),key=localStorage.getItem('bet_sb_key');
- if(!url||!key||!window.supabase)return;
- sb=window.supabase.createClient(url,key);
- $('sbUrl').value=url;
- $('sbKey').value=key;
- $('connectionStatus').textContent='کلاینت Supabase آماده است.';
- sb.auth.getSession().then(({data})=>{
-  currentUser=data.session?.user||null;
-  refreshSessionUI();
-  $('connectionStatus').textContent='کلاینت Supabase آماده است.';
-  loadLeaderboard();
-  loadMatches();
-  if(currentUser)loadMyPoints();
- }).catch(e=>{
-  $('connectionStatus').textContent='خطا در اتصال: '+e.message;
- });
+function showAuthMessage(text, kind="error") {
+  const el=$("authMessage"); el.className=kind; el.textContent=text;
 }
-
-async function register(){
- if(!sb){msg('ابتدا اتصال Supabase را تنظیم کن.');return}
- const name=$('displayName').value.trim(),email=$('newEmail').value.trim(),password=$('newPassword').value;
- if(!name||!email||password.length<8){msg('نام، ایمیل معتبر و رمز حداقل ۸ نویسه لازم است.');return}
- const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:name}}});
- if(error){msg(error.message);return}
- msg('درخواست ثبت‌نام ارسال شد. اگر تأیید ایمیل فعال باشد، ایمیل خود را بررسی کن.','success');
+function showAdminMessage(text, kind="small") {
+  const el=$("adminMessage"); el.className=kind; el.textContent=text;
 }
-
-async function login(){
- if(!sb){msg('ابتدا اتصال Supabase را تنظیم کن.');return}
- const {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
- if(error){msg(error.message);return}
- currentUser=data.user;
- refreshSessionUI();
- msg('با موفقیت وارد شدی.','success');
- loadLeaderboard();
- loadMyPoints();
+function authTab(tab) {
+  $("loginFields").classList.toggle("hidden",tab!=="login");
+  $("registerFields").classList.toggle("hidden",tab!=="register");
+  $("loginTab").classList.toggle("active",tab==="login");
+  $("registerTab").classList.toggle("active",tab==="register");
+  $("authMessage").textContent="";
 }
-
-async function logout(){
- if(sb)await sb.auth.signOut();
- currentUser=null;
- refreshSessionUI();
+async function invoke(action, payload={}) {
+  if (!sb) throw new Error("سرویس در دسترس نیست.");
+  const {data,error}=await sb.functions.invoke("swift-function",{body:{action,...payload}});
+  if(error) {
+    let message=error.message||"ارتباط با تابع سرور ناموفق بود.";
+    try {
+      const context=error.context;
+      if(context && typeof context.clone==="function") {
+        const responseBody=await context.clone().json();
+        message=responseBody.error||responseBody.message||message;
+      }
+    } catch (_) {}
+    throw new Error(message);
+  }
+  if(data?.success===false) throw new Error(data.error||"درخواست انجام نشد.");
+  if(data?.error) throw new Error(data.error);
+  return data;
 }
-
-function refreshSessionUI(){
- $('sessionLabel').textContent=currentUser?(currentUser.user_metadata?.display_name||currentUser.email):'مهمان';
- $('logoutBtn').classList.toggle('hidden',!currentUser);
- $('authPanel').classList.toggle('hidden',!!currentUser);
- if(!currentUser)$('myPoints').textContent='—';
+function refreshSessionUI() {
+  $("sessionLabel").textContent=currentUser ? "عضو واردشده" : "مهمان";
+  $("logoutBtn").classList.toggle("hidden",!currentUser);
+  $("authPanel").classList.toggle("hidden",!!currentUser);
+  if(!currentUser) $("myPoints").textContent="—";
 }
-
-// مسابقات فقط از Edge Function امن swift-function دریافت می‌شوند.
-// دریافت مسابقات برای مهمان آزاد است؛ ثبت پیش‌بینی به ورود کاربر نیاز دارد.
-async function api(path,opts={}){
- if(!sb)throw Error('ابتدا اتصال Supabase را تنظیم کن.');
- if(path==='predict'){
-  const {data:{session}}=await sb.auth.getSession();
-  if(!session?.access_token)throw Error('برای ثبت پیش‌بینی ابتدا وارد حساب کاربری شو.');
- }
- const {data,error}=await sb.functions.invoke('swift-function',{
-  body:{action:path,...(opts.body||{})}
- });
- if(error){
-  let detail=error.message||'خطای ارتباط با تابع';
-  try{
-   const ctx=error.context;
-   if(ctx&&typeof ctx.clone==='function'){
-    const body=await ctx.clone().json();
-    detail=body.error||body.message||detail;
-   }
-  }catch(_){}
-  throw Error(detail);
- }
- if(data?.success===false)throw Error(data.error||data.message||'تابع درخواست را نپذیرفت.');
- return data;
+async function login() {
+  if(!sb) return showAuthMessage("سرویس ورود موقتاً در دسترس نیست.");
+  const email=$("email").value.trim(), password=$("password").value;
+  const {data,error}=await sb.auth.signInWithPassword({email,password});
+  if(error) return showAuthMessage(error.message);
+  currentUser=data.user; refreshSessionUI(); showAuthMessage("با موفقیت وارد شدی.","success");
+  await afterLogin();
 }
-
-async function loadMatches(){
- if(!sb){
-  $('matchStatus').textContent='ابتدا Supabase را متصل کن.';
-  return;
- }
-
- // هر درخواست شناسه مستقل دارد تا پاسخ قدیمی جایگزین نتیجه جدید نشود.
- const requestId=++matchesRequestId;
-
- // کد لیگ را قبل از ارسال درخواست ثبت می‌کنیم.
- const chosen=$('competition').value;
-
- $('matchStatus').textContent='در حال دریافت مسابقات لیگ '+chosen+' از swift-function...';
- $('matches').innerHTML='';
-
- try{
-  // اصلاح اصلی: ارسال competition_code به Edge Function
-  const data=await api('matches',{
-   body:{competition_code:chosen}
+async function register() {
+  if(!sb) return showAuthMessage("سرویس ورود موقتاً در دسترس نیست.");
+  const name=$("displayName").value.trim(), email=$("newEmail").value.trim(), password=$("newPassword").value;
+  if(!name||!email||password.length<8) return showAuthMessage("نام، ایمیل و رمز حداقل ۸ نویسه لازم است.");
+  const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:name}}});
+  if(error) return showAuthMessage(error.message);
+  if(data.session) {
+    currentUser=data.user; refreshSessionUI(); showAuthMessage("حساب ساخته شد و وارد شدی.","success"); await afterLogin();
+  } else {
+    showAuthMessage("ثبت‌نام انجام شد. اگر تأیید ایمیل فعال است، ایمیل خود را بررسی کن.","success");
+  }
+}
+async function logout() {
+  if(sb) await sb.auth.signOut();
+  currentUser=null; isAdmin=false; $("adminPanel").classList.add("hidden"); refreshSessionUI();
+}
+async function afterLogin() {
+  refreshSessionUI(); await loadMyPoints(); await checkAdmin();
+}
+async function loadMyPoints() {
+  if(!sb||!currentUser) return;
+  const {data,error}=await sb.from("profiles").select("points").eq("id",currentUser.id).maybeSingle();
+  if(!error) $("myPoints").textContent=data?.points??0;
+}
+async function loadLeaderboard() {
+  if(!sb) return;
+  // دریافت رتبه‌بندی از تابع امن؛ حساب مدیر در خروجی عمومی وجود ندارد.
+  const {data,error}=await sb.rpc("get_public_leaderboard");
+  if(error) { $("leaderboard").textContent="جدول رتبه‌بندی در دسترس نیست."; return; }
+  $("leaderboard").innerHTML=data?.length
+    ? "<table><thead><tr><th>رتبه</th><th>کاربر</th><th>امتیاز</th></tr></thead><tbody>"+data.map((u,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(u.display_name||"کاربر")}</td><td>${Number(u.points)||0}</td></tr>`).join("")+"</tbody></table>"
+    : "هنوز کاربری ثبت نشده است.";
+}
+async function loadMatches() {
+  if(!sb) { $("matchStatus").textContent="در حال حاضر دریافت مسابقات ممکن نیست. کمی بعد دوباره تلاش کن."; return; }
+  const requestId=++matchesRequestId;
+  const code=$("competition").value;
+  $("matchStatus").textContent=`در حال دریافت مسابقات ${leagueNames[code]||code}...`;
+  $("matches").replaceChildren();
+  try {
+    const data=await invoke("matches",{competition_code:code});
+    if(requestId!==matchesRequestId) return;
+    const games=Array.isArray(data.matches)?data.matches:[];
+    if(!games.length) { $("matchStatus").textContent="در بازه فعلی مسابقه‌ای برای این لیگ پیدا نشد."; return; }
+    $("matchStatus").textContent=`${games.length} مسابقه دریافت شد.`+(data.warning?` هشدار: ${data.warning}`:"");
+    games.forEach(renderMatch);
+  } catch(error) {
+    if(requestId===matchesRequestId) $("matchStatus").textContent="خطا در دریافت مسابقات: "+error.message;
+  }
+}
+function formatKickoff(value) {
+  if(!value) return "زمان نامشخص";
+  const date=new Date(value);
+  if(Number.isNaN(date.getTime())) return "زمان نامشخص";
+  return new Intl.DateTimeFormat("fa-IR",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Tehran"}).format(date)+" (ایران)";
+}
+function renderMatch(match) {
+  const id=String(match.id??"");
+  const kickoff=match.kickoff?new Date(match.kickoff).getTime():0;
+  const canPredict=["SCHEDULED","TIMED"].includes(match.status) && kickoff>Date.now();
+  const card=document.createElement("article");
+  card.className="match";
+  const hasScore=match.home_score!==null&&match.home_score!==undefined&&match.away_score!==null&&match.away_score!==undefined;
+  card.innerHTML=`
+    <div class="matchtop"><span>${escapeHtml(leagueNames[match.competition_code]||match.competition_code||"مسابقه")}</span><span>${escapeHtml(formatKickoff(match.kickoff))}</span></div>
+    <div class="teams"><div class="team">${escapeHtml(match.home_team||"میزبان")}</div><div class="vs">VS</div><div class="team">${escapeHtml(match.away_team||"میهمان")}</div></div>
+    ${hasScore?`<div class="small" style="text-align:center">نتیجه: ${escapeHtml(match.home_score)} - ${escapeHtml(match.away_score)}</div>`:""}
+    <div class="small">وضعیت: ${escapeHtml(match.status||"نامشخص")}</div>
+    <div class="choices"><button type="button" class="choice" data-v="HOME" ${canPredict?"":"disabled"}>۱ · میزبان</button><button type="button" class="choice" data-v="DRAW" ${canPredict?"":"disabled"}>X · مساوی</button><button type="button" class="choice" data-v="AWAY" ${canPredict?"":"disabled"}>۲ · میهمان</button></div>
+    <button type="button" class="btn secondary submitPrediction" style="margin-top:9px;width:100%" ${canPredict?"":"disabled"}>ثبت پیش‌بینی رایگان</button>
+    <div class="small predictionMessage" aria-live="polite"></div>`;
+  let pick=null;
+  card.querySelectorAll(".choice").forEach(button=>button.addEventListener("click",()=>{
+    pick=button.dataset.v;
+    card.querySelectorAll(".choice").forEach(b=>b.classList.toggle("active",b===button));
+  }));
+  card.querySelector(".submitPrediction").addEventListener("click",async()=>{
+    const message=card.querySelector(".predictionMessage");
+    if(!pick) { message.textContent="ابتدا نتیجه موردنظر را انتخاب کن."; return; }
+    if(!currentUser) { message.textContent="برای ثبت پیش‌بینی ابتدا وارد حساب کاربری شو."; return; }
+    const submit=card.querySelector(".submitPrediction"); submit.disabled=true; message.textContent="در حال ثبت...";
+    try {
+      await invoke("predict",{match_id:id,prediction:pick});
+      message.textContent="پیش‌بینی با موفقیت ذخیره شد.";
+      message.style.color="#a8f3c3";
+      await loadMyPoints();
+    } catch(error) {
+      message.textContent="ثبت نشد: "+error.message;
+      message.style.color="#ffd2d2";
+    } finally { submit.disabled=false; }
   });
-
-  // اگر در این فاصله درخواست جدیدتری ارسال شده، پاسخ قبلی نادیده گرفته شود.
-  if(requestId!==matchesRequestId)return;
-
-  let games=Array.isArray(data.matches)?data.matches:[];
-
-  games=games.filter(g=>!g.competition_code||g.competition_code===chosen);
-
-  if(!games.length){
-   $('matchStatus').textContent='برای این لیگ در بازه فعلی مسابقه‌ای پیدا نشد.';
-   return;
-  }
-
-  $('matchStatus').textContent=
-   `${data.count??games.length} مسابقه از تابع دریافت شد؛ ${games.length} مسابقه مربوط به لیگ انتخاب‌شده است.`;
-
-  games.forEach(g=>renderMatch(g));
-
- }catch(e){
-  if(requestId!==matchesRequestId)return;
-  $('matchStatus').textContent='خطا در دریافت مسابقات: '+e.message;
- }
+  $("matches").appendChild(card);
 }
-
-function renderMatch(g){
- const el=document.createElement('div');
- el.className='match';
-
- const date=g.kickoff?
-  new Date(g.kickoff).toLocaleString('fa-IR',{dateStyle:'medium',timeStyle:'short'}):
-  'زمان نامشخص';
-
- const code=g.competition_code||'';
-
- const hasScore=
-  g.home_score!==null&&g.home_score!==undefined&&
-  g.away_score!==null&&g.away_score!==undefined;
-
- const score=hasScore?
-  `<div class="small" style="text-align:center">نتیجه: ${safe(g.home_score)} - ${safe(g.away_score)}</div>`:'';
-
- el.innerHTML=`
- <div class="matchtop"><span>${safe(code||'مسابقه')}</span><span>${safe(date)}</span></div>
- <div class="teams">
- <div class="team">${safe(g.home_team||'میزبان')}</div>
- <div class="vs">VS</div>
- <div class="team">${safe(g.away_team||'میهمان')}</div>
- </div>
- ${score}
- <div class="small">وضعیت: ${safe(g.status||'نامشخص')}</div>
- <div class="choices">
- <button class="choice" data-v="HOME">۱ · میزبان</button>
- <button class="choice" data-v="DRAW">X · مساوی</button>
- <button class="choice" data-v="AWAY">۲ · میهمان</button>
- </div>
- <button class="btn secondary" style="margin-top:9px;width:100%" ${g.status!=='SCHEDULED'?'disabled':''}>ثبت پیش‌بینی رایگان</button>`;
-
- let pick=null;
-
- el.querySelectorAll('.choice').forEach(b=>{
-  b.onclick=()=>{
-   pick=b.dataset.v;
-   el.querySelectorAll('.choice').forEach(x=>x.classList.toggle('active',x===b));
+function getVisitorId() {
+  const key="bet_visitor_id";
+  let value=localStorage.getItem(key);
+  if(!value) {
+    value=crypto.randomUUID();
+    localStorage.setItem(key,value);
+  }
+  return value;
+}
+async function trackVisit() {
+  if(!sb) return;
+  try { await invoke("track_visit",{visitor_id:getVisitorId(),page:location.pathname||"/"}); }
+  catch(error) { console.warn("Visit tracking unavailable:",error.message); }
+}
+async function loadAds() {
+  if(!sb) return;
+  try {
+    const result=await invoke("public_ads");
+    const top=(result.ads||[]).filter(ad=>ad.placement==="top");
+    const bottom=(result.ads||[]).filter(ad=>ad.placement==="bottom");
+    renderAds("topAds",top); renderAds("bottomAds",bottom);
+  } catch(error) { console.warn("Ads unavailable:",error.message); }
+}
+function renderAds(containerId,ads) {
+  const container=$(containerId); container.replaceChildren();
+  ads.forEach(ad=>{
+    const item=document.createElement("div"); item.className="ad";
+    const image=ad.image_url?`<img src="${escapeHtml(ad.image_url)}" alt="">`:"";
+    const title=escapeHtml(ad.title||"تبلیغ");
+    const body=escapeHtml(ad.body||"");
+    const link=ad.target_url?`<a href="${escapeHtml(ad.target_url)}" target="_blank" rel="noopener noreferrer">${title}</a>`:`<strong>${title}</strong>`;
+    item.innerHTML=`${image}<div>${link}<div class="small">${body}</div></div>`;
+    container.appendChild(item);
+  });
+}
+async function checkAdmin() {
+  if(!sb||!currentUser) { isAdmin=false; $("adminPanel").classList.add("hidden"); return; }
+  try {
+    const result=await invoke("admin_stats");
+    isAdmin=true; $("adminPanel").classList.remove("hidden");
+    const s=result.stats||{};
+    $("adminStats").innerHTML=`
+      <div class="stat"><span class="small">بازدید ثبت‌شده</span><b>${Number(s.visits)||0}</b></div>
+      <div class="stat"><span class="small">اعضای ثبت‌نامی</span><b>${Number(s.users)||0}</b></div>
+      <div class="stat"><span class="small">پیش‌بینی‌ها</span><b>${Number(s.predictions)||0}</b></div>
+      <div class="stat"><span class="small">تبلیغات</span><b>${Number(s.ads)||0}</b></div>`;
+    await loadAdminAds();
+  } catch(_) {
+    isAdmin=false; $("adminPanel").classList.add("hidden");
+  }
+}
+async function saveAd() {
+  if(!isAdmin) return;
+  const ad={
+    title:$("adTitle").value.trim(), body:$("adBody").value.trim(),
+    image_url:$("adImage").value.trim(), target_url:$("adTarget").value.trim(),
+    placement:$("adPlacement").value, active:true
   };
- });
+  try {
+    await invoke("admin_ad_save",{ad});
+    showAdminMessage("تبلیغ ذخیره شد.","success");
+    $("adTitle").value=$("adBody").value=$("adImage").value=$("adTarget").value="";
+    await loadAds(); await loadAdminAds();
+  } catch(error) { showAdminMessage(error.message,"error"); }
+}
+async function loadAdminAds() {
+  if(!isAdmin) return;
+  try {
+    const result=await invoke("admin_ads_list");
+    $("adminAdList").innerHTML=(result.ads||[]).map(ad=>`
+      <div class="match"><strong>${escapeHtml(ad.title)}</strong><div class="small">${ad.placement==="top"?"بالای صفحه":"پایین صفحه"} · ${ad.active?"فعال":"غیرفعال"}</div>
+      <button class="btn secondary deleteAd" type="button" data-id="${escapeHtml(ad.id)}">حذف تبلیغ</button></div>`).join("");
+    $("adminAdList").querySelectorAll(".deleteAd").forEach(button=>button.addEventListener("click",async()=>{
+      if(!confirm("این تبلیغ حذف شود؟")) return;
+      try { await invoke("admin_ad_delete",{id:button.dataset.id}); await loadAdminAds(); await loadAds(); }
+      catch(error) { showAdminMessage(error.message,"error"); }
+    }));
+  } catch(error) { showAdminMessage(error.message,"error"); }
+}
 
- el.querySelector('.btn').onclick=async()=>{
-  if(!pick)return alert('اول نتیجه را انتخاب کن.');
-
-  try{
-   await api('predict',{
-    body:{
-     match_id:String(g.id),
-     prediction:pick
-    }
-   });
-   alert('پیش‌بینی ذخیره شد.');
-   loadMyPoints();
-  }catch(e){
-   alert('ذخیره انجام نشد: '+e.message);
+$("loginTab").addEventListener("click",()=>authTab("login"));
+$("registerTab").addEventListener("click",()=>authTab("register"));
+$("loginBtn").addEventListener("click",login);
+$("registerBtn").addEventListener("click",register);
+$("logoutBtn").addEventListener("click",logout);
+$("refreshBtn").addEventListener("click",loadMatches);
+$("showMatchesBtn").addEventListener("click",loadMatches);
+$("competition").addEventListener("change",loadMatches);
+$("saveAdBtn").addEventListener("click",saveAd);
+const categoryInfo = {
+  volleyball:{title:"والیبال",icon:"🏐",description:"صفحه اختصاصی والیبال؛ مسابقات، تیم‌ها، نتایج و پیش‌بینی‌های رایگان.",features:["لیگ ملت‌ها و رقابت‌های ملی","لیگ‌های باشگاهی","نتایج و جدول مسابقات","پیش‌بینی نتیجه با امتیاز مجازی"]},
+  basketball:{title:"بسکتبال",icon:"🏀",description:"مرکز بسکتبال بِت برای دنبال‌کردن لیگ‌ها و رقابت‌های معتبر جهان.",features:["NBA و رقابت‌های مهم","یورولیگ و لیگ‌های منتخب","نتایج و برنامه مسابقات","پیش‌بینی رایگان مسابقات"]},
+  tennis:{title:"تنیس",icon:"🎾",description:"دنیای تنیس؛ تورنمنت‌ها، مسابقات انفرادی و نتایج بازیکنان.",features:["گرنداسلم‌ها","ATP و WTA","جدول و نتایج مسابقات","پیش‌بینی برنده مسابقه"]},
+  cards:{title:"بازی‌های کارتی",icon:"🃏",description:"بازی‌های سبک و دوستانه برای سرگرمی؛ بدون شرط، خرید اعتبار یا جایزه نقدی.",features:["بازی حافظه و تطبیق کارت‌ها","چالش‌های روزانه امتیازی","رکورد و جدول امتیازات","بازی تک‌نفره تمرینی"]},
+  casino:{title:"بازی‌های شانسی تمرینی",icon:"🎲",description:"محیط نمایشی برای آشنایی با بازی‌های ساده؛ بدون پول واقعی، بدون شرط و بدون برداشت.",features:["دموی ضریب انفجار بدون شرط‌بندی","بازی تاس تمرینی","بازی‌های احتمالات آموزشی","هیچ امتیاز یا جایزه نقدی ارائه نمی‌شود"]}
+};
+function renderCategoryContent(key){
+  const info=categoryInfo[key]; const target=$("categoryPageContent"); target.replaceChildren();
+  const grid=document.createElement("div"); grid.className="feature-grid";
+  info.features.forEach((feature,i)=>{const card=document.createElement("div");card.className="feature-card";card.innerHTML=`<span class="section-kicker">${String(i+1).padStart(2,"0")}</span><strong>${escapeHtml(feature)}</strong><div class="small">${key==="cards"||key==="casino"?"بخش سرگرمی نمایشی و رایگان":"برای نمایش داده واقعی، اتصال سرویس معتبر این رشته لازم است."}</div>`;grid.appendChild(card);});
+  target.appendChild(grid);
+  if(["football","basketball","tennis","volleyball"].includes(key)){
+    const note=document.createElement("div");note.className="notice";note.style.marginTop="14px";note.textContent=key==="football"?"مسابقات فوتبال از سرویس متصل فعلی دریافت می‌شوند.":"ساختار صفحه آماده است؛ هنوز منبع داده زنده برای این رشته به پروژه متصل نشده است. هیچ مسابقه ساختگی نمایش داده نمی‌شود.";target.appendChild(note);
   }
- };
-
- $('matches').appendChild(el);
+  if(key==="casino"){
+    const stage=document.createElement("div");stage.className="game-stage";stage.innerHTML='<div class="section-kicker">DEMO MODE · بدون پول و شرط</div><div class="game-multiplier" id="demoMultiplier">1.00×</div><div class="game-status" id="demoStatus">برای اجرای انیمیشن نمایشی شروع را بزن.</div><button class="btn" id="demoStart" type="button">شروع نمایش انفجار</button><p class="small">این فقط یک انیمیشن تصادفی آموزشی است؛ هیچ مبلغ، امتیاز قابل معامله یا جایزه‌ای درگیر نیست.</p>';
+    target.appendChild(stage); let timer=null; let value=1; let active=false;
+    stage.querySelector("#demoStart").addEventListener("click",()=>{if(active)return;active=true;value=1;stage.querySelector("#demoStatus").textContent="نمایش در حال اجراست…";stage.querySelector("#demoStart").disabled=true;timer=setInterval(()=>{value+=Math.max(.03,value*.035);stage.querySelector("#demoMultiplier").textContent=value.toFixed(2)+"×";if(value>=3.2+Math.random()*2){clearInterval(timer);active=false;stage.querySelector("#demoStatus").textContent="پایان نمایش تمرینی؛ برای تکرار دوباره شروع کن.";stage.querySelector("#demoStart").disabled=false;}},100);});
+  }
+  if(key==="cards"){
+    const demo=document.createElement("div");demo.className="game-stage";demo.innerHTML='<div class="section-kicker">بازی حافظه</div><h3>دو کارت یکسان را پیدا کن</h3><div class="demo-grid" id="memoryGrid"></div><div class="game-status" id="memoryStatus">یک جفت کارت را پیدا کن؛ این بازی فقط برای سرگرمی است.</div><button class="btn secondary" id="memoryReset" type="button">شروع دوباره</button>';
+    target.appendChild(demo); const values=["⚽","🏀","🎾","🏐"]; let picks=[];let locked=false;let matched=0;
+    const draw=()=>{picks=[];locked=false;matched=0;const deck=[...values,...values].sort(()=>Math.random()-.5);const g=demo.querySelector("#memoryGrid");g.innerHTML="";deck.forEach((v,i)=>{const b=document.createElement("button");b.className="btn secondary";b.style.minHeight="62px";b.textContent="؟";b.dataset.value=v;b.addEventListener("click",()=>{if(locked||b.dataset.open==="1"||b.dataset.done==="1")return;b.textContent=v;b.dataset.open="1";picks.push(b);if(picks.length===2){locked=true;if(picks[0].dataset.value===picks[1].dataset.value){picks.forEach(x=>{x.dataset.done="1";x.style.borderColor="var(--green)";});matched++;picks=[];locked=false;if(matched===4)demo.querySelector("#memoryStatus").textContent="آفرین! همه جفت‌ها پیدا شدند.";}else setTimeout(()=>{picks.forEach(x=>{x.textContent="؟";x.dataset.open="0";});picks=[];locked=false;},650);}});g.appendChild(b);});demo.querySelector("#memoryStatus").textContent="یک جفت کارت را پیدا کن.";};
+    demo.querySelector("#memoryReset").addEventListener("click",draw);draw();
+  }
 }
-
-async function loadLeaderboard(){
- if(!sb)return;
- try{
-  const {data,error}=await sb.from('profiles')
-   .select('display_name,points')
-   .order('points',{ascending:false})
-   .limit(10);
-
-  if(error)throw error;
-
-  $('leaderboard').innerHTML=data.length?
-   '<table><thead><tr><th>رتبه</th><th>کاربر</th><th>امتیاز</th></tr></thead><tbody>'+
-   data.map((u,i)=>`<tr><td>${i+1}</td><td>${safe(u.display_name||'کاربر')}</td><td>${u.points||0}</td></tr>`).join('')+
-   '</tbody></table>':
-   'هنوز کاربری ثبت نشده است.';
-
- }catch(e){
-  $('leaderboard').textContent='جدول پس از اجرای اسکریپت پایگاه داده فعال می‌شود.';
- }
+function openCategory(key) {
+  if(key==="football") { $("categoryPage").classList.add("hidden");$("categoryPage").style.display="none";$("footballSection").scrollIntoView({behavior:"smooth"});return; }
+  const info=categoryInfo[key];if(!info)return;
+  $("categoryPageTitle").textContent=info.icon+"  "+info.title;
+  $("categoryPageText").textContent=info.description;
+  $("categoryEyebrow").textContent="BET ARENA · "+key.toUpperCase();
+  $("categoryPage").classList.remove("hidden");$("categoryPage").style.display="block";
+  renderCategoryContent(key);$("categoryPage").scrollIntoView({behavior:"smooth"});
 }
+$("backToHomeBtn").addEventListener("click",()=>{$("categoryPage").classList.add("hidden");$("categoryPage").style.display="none";window.scrollTo({top:0,behavior:"smooth"});});
+document.querySelectorAll("[data-sport]").forEach(button=>button.addEventListener("click",()=>openCategory(button.dataset.sport)));
 
-async function loadMyPoints(){
- if(!sb||!currentUser)return;
- const {data,error}=await sb.from('profiles')
-  .select('points')
-  .eq('id',currentUser.id)
-  .single();
-
- if(!error)$('myPoints').textContent=data.points??0;
+async function start() {
+  if(!window.supabase || SUPABASE_ANON_KEY.startsWith("PASTE_")) {
+    $("matchStatus").textContent="سرویس مسابقات موقتاً در دسترس نیست. لطفاً بعداً دوباره مراجعه کن.";
+    $("leaderboard").textContent="پس از تنظیم اتصال نمایش داده می‌شود.";
+    return;
+  }
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  const {data,error}=await sb.auth.getSession();
+  if(error) console.warn("Session read:",error.message);
+  currentUser=data?.session?.user||null;
+  refreshSessionUI();
+  sb.auth.onAuthStateChange((_event,session)=>{
+    currentUser=session?.user||null;
+    refreshSessionUI();
+    if(currentUser) afterLogin();
+    else { isAdmin=false; $("adminPanel").classList.add("hidden"); }
+  });
+  await Promise.all([loadLeaderboard(),loadMatches(),loadAds(),trackVisit()]);
+  if(currentUser) await afterLogin();
 }
-
-function safe(s){
- return String(s??'').replace(/[&<>"']/g,c=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
- }[c]));
-}
-
-const savedUrl=localStorage.getItem('bet_sb_url');
-const savedKey=localStorage.getItem('bet_sb_key');
-
-if(savedUrl)$('sbUrl').value=savedUrl;
-if(savedKey)$('sbKey').value=savedKey;
-
-initSupabase();
+start();
 </script>
 </body>
 </html>
